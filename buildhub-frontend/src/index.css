@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply font-body text-ink-900;
+  }
+  body {
+    @apply bg-paper-100 antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-blueprint-900;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-blueprint-500 ring-offset-2 ring-offset-paper-100;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-blueprint-700 text-paper-100 hover:bg-blueprint-800;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-blueprint-800 border border-blueprint-300/60 hover:bg-blueprint-100;
+  }
+  .btn-danger {
+    @apply btn bg-signal-red text-white hover:bg-[#a8382f];
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-paper-200;
+  }
+  .input {
+    @apply w-full rounded-md border border-ink-900/15 bg-white px-3 py-2 text-sm text-ink-900
+           placeholder:text-ink-500 focus:border-blueprint-500 focus:outline-none focus:ring-1 focus:ring-blueprint-500;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-ink-500;
+  }
+  .card {
+    @apply rounded-lg border border-ink-900/10 bg-white shadow-card;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-widest text-blueprint-500;
+  }
+}
